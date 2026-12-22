@@ -167,7 +167,7 @@ section{
 }
 .grid{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(1,1fr);
     gap: 2rem;
 }
 .grid-card{
@@ -187,7 +187,7 @@ section{
 }
 .grid-card i{
     font-size: 1.5rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
 }
 .grid-card span{
     font-size: 1.5rem;
