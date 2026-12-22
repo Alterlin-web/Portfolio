@@ -203,5 +203,5 @@ section{
     background: rgb(219,219,219);
 }
 ::-webkit-scrollbar-thumb{
-    background: linear-gradient(to right,rgb(11, 237, 173),rgb(18, 73, 237));
+    background: linear-gradient(to bottom,rgb(11, 237, 173),rgb(18, 73, 237));
 }
