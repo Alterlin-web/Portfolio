@@ -13,7 +13,7 @@
         <ul class="navbar">
             <li><a href="#about">About</a></li>
             <li><a href="#experience">Experience</a></li>
-            <li><a href="#project">Project</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
 
         </ul>
@@ -57,6 +57,12 @@
                     <h3>2+ Years</h3>
                     <p>Developed and maintained WordPress websites, customizing themes and plugins to meet client requirements.</p>
                 </div>
+                <div class="grid-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Graduate</span>
+                    <h3>BSc.Hons: Computer Science</h3>
+                    <p>Completed a degree in Computer Science, gaining a strong foundation in programming and software development.</p>
+                </div>
             </div>
             <img src="images/me.png" alt="">
         </div>
@@ -65,7 +71,7 @@
         <h2 class="section-title">Recent Projects</h2>
         <div class="projects-grid">
             <div class="project-card">
-                <img src="images/Animated-Website.png" alt="Project 1">
+                <img src="images/1.jpg" alt="Project 1">
                 <h3>Animated Website</h3>
                 <p>A modern animated website built with HTML, CSS, and JavaScript.</p>
                 <div class="btn-group">
@@ -74,7 +80,7 @@
                 </div>
             </div>
             <div class="project-card">
-                <img src="images/infinity-scroll.png" alt="Project 2">
+                <img src="images/5.jpg" alt="Project 2">
                 <h3>Infinity Scroll</h3>
                 <p>A responsive infinite scroll implementation using JavaScript and CSS.</p>
                 <div class="btn-group">
@@ -83,7 +89,7 @@
                 </div>
             </div>
             <div class="project-card">
-                <img src="images/Dice-Game.png" alt="Project 3">
+                <img src="images/6.jpg" alt="Project 3">
                 <h3>Dice Game</h3>
                 <p>A simple dice game built with HTML, CSS, and JavaScript.</p>
                 <div class="btn-group">
@@ -93,6 +99,42 @@
             </div>
         </div>
     </section>
+
+    <section class="contact" id="contact">
+        <div class="input-box">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="input">
+                <input type="text" placeholder="29linhtet@gmail.com">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="btn">Submit</div>
+        </div>
+    </section>
+
+    <footer>
+        <ul>
+            <li>
+                <a href="#about">About</a>
+            </li>
+            <li>
+                <a href="#experience">Experience</a>
+            </li>
+            <li>
+                <a href="#projects">Projects</a>
+            </li>
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+        </ul>
+        <p class="copyright">&copy; <span id="year">2026</span> Lin Htet Zaw | All rights reserved.</p>
+    </footer>
+
+    <script>
+    const startYear = 2025;
+    const currentYear = new Date().getFullYear();
+    const el = document.getElementById("year");
+    el.textContent = currentYear > startYear ? `${startYear}–${currentYear}` : `${currentYear}`;
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
