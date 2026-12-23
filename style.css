@@ -136,8 +136,16 @@ section{
     text-wrap: nowrap;
     transition: 0.2s ease-in-out;
 }
+.btn a{
+    color: black;
+    text-decoration: none;
+}
+
 .btn:hover{
     background-color: black;
+    color: white;
+}
+.btn:hover a{
     color: white;
 }
 .socials i{
