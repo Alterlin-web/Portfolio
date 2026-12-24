@@ -58,6 +58,7 @@ li a::before{
 li a:hover::before{
     width: 100%;
 }
+
 .vist-btn{
     padding:0.8rem 1.5rem;
     border-radius: 3rem;
@@ -85,6 +86,86 @@ section{
     width: 100%;
     position: relative;
 }
+/* Education */
+
+.timeline-items{
+    max-width: 1200px;
+    margin:auto;
+    display: flex;
+    flex-wrap: wrap;
+    position:relative;
+}
+.timeline-items::before{
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    left: calc(50% - 1px);
+    background-color: #000000;
+}
+.timeline-item{
+    margin-bottom: 40px;
+    width: 100%;
+    position: relative;
+}
+.timeline-item:last-child{
+    margin-bottom: 0;
+}
+.timeline-item:nth-child(odd){
+    padding-right: calc(50% + 30px);
+    text-align: right;
+}
+.timeline-item:nth-child(even){
+    padding-left: calc(50% + 30px);
+}
+.timeline-dot{
+    height: 21px;
+    width: 21px;
+    background-color: #000000;
+    /* box-shadow: 0 0 25px #000000,
+                0 0 50px #000000; */
+    position: absolute;
+    left: calc(50% - 8px);
+    border-radius: 50%;
+    top: 10px;
+}
+.timeline-date{
+    font-size: 20px;
+    font-weight: 800;
+    margin: 6px 0 15px;
+}
+.timeline-content{
+    border: 2px solid rgba(0, 0, 0, 0.9);
+    padding: 20px 40px;
+    border-radius: 3rem;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+.timeline-content:hover{
+    transform: scale(1.03);
+    /* box-shadow: 0 0 25px black; */
+    background-color: black;
+    color: white;
+}
+.timeline-content h3{
+    font-size: 20px;
+    color: black;
+    margin: 0 0 10px;
+    font-weight: 500;
+}
+.timeline-content:hover h3{
+    color: white;
+}
+.timeline-content p{
+    color: black;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+}
+.timeline-content:hover p{
+    color: white;
+}
+/* --------------------- */
 .about{
     display: flex;
     align-items: center;
