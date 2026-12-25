@@ -136,67 +136,89 @@
 
     <!-- Project cards: update the image, title, description, and links together -->
     <section id="projects" class="projects">
-        <h2 class="section-title">Recent Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <img src="images/1.jpg" alt="Project 1">
-                <h3>Animated Website</h3>
-                <p>A modern animated website built with HTML, CSS, and JavaScript.</p>
-                <div class="btn-group">
-                    <div class="btn"><a href="https://alterlin-web.github.io/Animated-website/" target="_blank">Live
-                            Demo</a></div>
-                    <div class="btn">Github Repo</div>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="images/5.jpg" alt="Project 2">
-                <h3>Infinity Scroll</h3>
-                <p>A responsive infinite scroll implementation using JavaScript and CSS.</p>
-                <div class="btn-group">
-                    <div class="btn"><a href="https://alterlin-web.github.io/infinity-scroll/" target="_blank">Live
-                            Demo</a></div>
-                    <div class="btn">Github Repo</div>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="images/6.jpg" alt="Project 3">
-                <h3>Dice Game</h3>
-                <p>A simple dice game built with HTML, CSS, and JavaScript.</p>
-                <div class="btn-group">
-                    <div class="btn"><a href="https://alterlin-web.github.io/Dice-Game/" target="_blank">Live Demo</a>
+        <h2 class="section-title">Projects</h2>
+        <div class="project-tabs" role="tablist" aria-label="Project categories">
+            <button class="project-tab" id="recent-tab" type="button" role="tab" aria-selected="true"
+                aria-controls="recent-projects">Recent</button>
+            <button class="project-tab" id="finished-tab" type="button" role="tab" aria-selected="false"
+                aria-controls="finished-projects" tabindex="-1">Finished</button>
+            <button class="project-tab" id="coming-soon-tab" type="button" role="tab" aria-selected="false"
+                aria-controls="coming-soon-projects" tabindex="-1">Coming Soon</button>
+        </div>
+        <div class="project-panel" id="recent-projects" role="tabpanel" aria-labelledby="recent-tab" tabindex="0">
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="images/1.jpg" alt="Project 1">
+                    <h3>Animated Website</h3>
+                    <p>A modern animated website built with HTML, CSS, and JavaScript.</p>
+                    <div class="btn-group">
+                        <div class="btn"><a href="https://alterlin-web.github.io/Animated-website/" target="_blank">Live
+                                Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/Animated-website" target="_blank">Github Repo</a></div>
                     </div>
-                    <div class="btn">Github Repo</div>
+                </div>
+                <div class="project-card">
+                    <img src="images/5.jpg" alt="Project 2">
+                    <h3>Infinity Scroll</h3>
+                    <p>A responsive infinite scroll implementation using JavaScript and CSS.</p>
+                    <div class="btn-group">
+                        <div class="btn"><a href="https://alterlin-web.github.io/infinity-scroll/" target="_blank">Live
+                                Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/infinity-scroll" target="_blank">Github Repo</a></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="images/6.jpg" alt="Project 3">
+                    <h3>Dice Game</h3>
+                    <p>A simple dice game built with HTML, CSS, and JavaScript.</p>
+                    <div class="btn-group">
+                        <div class="btn"><a href="https://alterlin-web.github.io/Dice-Game/" target="_blank">Live Demo</a>
+                        </div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/Dice-Game" target="_blank">Github Repo</a></div>
+                    </div>
                 </div>
             </div>
-            <div class="project-card">
-                <img src="images/2.jpg" alt="Project 4">
-                <h3>Animated Website</h3>
-                <p>A modern animated website built with HTML, CSS, and JavaScript.</p>
-                <div class="btn-group">
-                    <div class="btn"><a href="https://alterlin-web.github.io/TinDog-Bootstrap/" target="_blank">Live
-                            Demo</a></div>
-                    <div class="btn">Github Repo</div>
+        </div>
+        <div class="project-panel" id="finished-projects" role="tabpanel" aria-labelledby="finished-tab" tabindex="0"
+            hidden>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="images/2.jpg" alt="Project 4">
+                    <h3>Animated Website</h3>
+                    <p>A modern animated website built with HTML, CSS, and JavaScript.</p>
+                    <div class="btn-group">
+                        <div class="btn"><a href="https://alterlin-web.github.io/TinDog-Bootstrap/" target="_blank">Live
+                                Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/TinDog-Bootstrap" target="_blank">Github Repo</a></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="images/3.jpg" alt="Project 5">
+                    <h3>Quote Generator</h3>
+                    <p>A simple app that displays inspiring quotes with each click.</p>
+                    <div class="btn-group">
+                        <div class="btn"><a href="https://alterlin-web.github.io/quote-generator/" target="_blank">Live
+                                Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/quote-generator" target="_blank">Github Repo</a></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="images/4.jpg" alt="Project 6">
+                    <h3>Picture in picture</h3>
+                    <p>A simple app that lets you watch videos in a floating window while browsing.</p>
+                    <div class="btn-group">
+                        <div class="btn"><a href="https://alterlin-web.github.io/picture-in-picture/" target="_blank">Live
+                                Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/picture-in-picture" target="_blank">Github Repo</a></div>
+                    </div>
                 </div>
             </div>
-            <div class="project-card">
-                <img src="images/3.jpg" alt="Project 5">
-                <h3>Quote Generator</h3>
-                <p>A simple app that displays inspiring quotes with each click.</p>
-                <div class="btn-group">
-                    <div class="btn"><a href="https://alterlin-web.github.io/quote-generator/" target="_blank">Live
-                            Demo</a></div>
-                    <div class="btn">Github Repo</div>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="images/4.jpg" alt="Project 6">
-                <h3>Picture in picture</h3>
-                <p>A simple app that lets you watch videos in a floating window while browsing.</p>
-                <div class="btn-group">
-                    <div class="btn"><a href="https://alterlin-web.github.io/picture-in-picture/" target="_blank">Live
-                            Demo</a></div>
-                    <div class="btn">Github Repo</div>
-                </div>
+        </div>
+        <div class="project-panel" id="coming-soon-projects" role="tabpanel" aria-labelledby="coming-soon-tab"
+            tabindex="0" hidden>
+            <div class="project-coming-soon">
+                <h3>Coming Soon Project</h3>
+                <p>New projects are on the way. Check back soon!</p>
             </div>
         </div>
     </section>

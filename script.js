@@ -84,3 +84,64 @@ contactForm.addEventListener('submit', async (event) => {
         contactSubmitButton.value = submitLabel;
     }
 });
+
+// Reveal sections and cards as they enter the viewport.
+const revealTargets = document.querySelectorAll(
+    '.section-title, .timeline-item, .grid-card, .project-card, .contact form'
+);
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    revealTargets.forEach((target) => target.classList.add('scroll-reveal'));
+    document.documentElement.classList.add('scroll-reveal-ready');
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    revealTargets.forEach((target) => revealObserver.observe(target));
+}
+
+// Keep the project tabs accessible by mouse and keyboard.
+const projectTabs = Array.from(document.querySelectorAll('.project-tab'));
+const projectPanels = Array.from(document.querySelectorAll('.project-panel'));
+
+const activateProjectTab = (selectedTab) => {
+    projectTabs.forEach((tab) => {
+        const isSelected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+    });
+
+    projectPanels.forEach((panel) => {
+        panel.hidden = panel.id !== selectedTab.getAttribute('aria-controls');
+    });
+};
+
+projectTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateProjectTab(tab));
+    tab.addEventListener('keydown', (event) => {
+        let nextIndex;
+
+        if (event.key === 'ArrowRight') {
+            nextIndex = (index + 1) % projectTabs.length;
+        } else if (event.key === 'ArrowLeft') {
+            nextIndex = (index - 1 + projectTabs.length) % projectTabs.length;
+        } else if (event.key === 'Home') {
+            nextIndex = 0;
+        } else if (event.key === 'End') {
+            nextIndex = projectTabs.length - 1;
+        } else {
+            return;
+        }
+
+        event.preventDefault();
+        projectTabs[nextIndex].focus();
+        activateProjectTab(projectTabs[nextIndex]);
+    });
+});

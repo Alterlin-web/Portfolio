@@ -108,6 +108,18 @@ section{
     width: 100%;
     position: relative;
 }
+
+/* Reveal content as it enters the viewport. */
+.scroll-reveal-ready .scroll-reveal{
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.scroll-reveal-ready .scroll-reveal.is-visible{
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* Education */
 
 .timeline-items{
@@ -211,10 +223,10 @@ section{
     position: relative;
     flex: 0 0 auto;
 }
-.profile-img{
-    /* border: 6px solid #0bedad;
-    padding: 4px; */
-}
+/* .profile-img{
+    border: 6px solid #0bedad;
+    padding: 4px;
+} */
 .open-to-work-badge{
     position: absolute;
     left: 50%;
@@ -373,10 +385,60 @@ section{
     background: linear-gradient(to bottom,rgb(11, 237, 173),rgb(18, 73, 237));
 }  */
 
+.project-tabs{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: -1rem 0 2rem;
+}
+.project-tab{
+    padding: 0.65rem 1.5rem;
+    border: 2px solid black;
+    border-radius: 3rem;
+    background: transparent;
+    color: black;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.project-tab:hover,
+.project-tab[aria-selected="true"]{
+    background-color: black;
+    color: white;
+}
+.project-tab:focus-visible{
+    outline: 3px solid #1249ed;
+    outline-offset: 3px;
+}
+.project-panel[hidden]{
+    display: none;
+}
+.project-panel:focus-visible{
+    outline: 3px solid #1249ed;
+    outline-offset: 4px;
+}
 .projects-grid{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 2rem;
+}
+.project-coming-soon{
+    display: flex;
+    min-height: 220px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem;
+    border: 2px dashed #777;
+    border-radius: 3rem;
+    text-align: center;
+}
+.project-coming-soon h3{
+    font-size: 2rem;
+    font-weight: 500;
 }
 .project-card{
     min-width: 0;
@@ -395,6 +457,9 @@ section{
 .project-card:hover{
     background-color: black;
     color: white;
+    transform: translateY(-10px)scale(1.02);
+}
+.project-card.scroll-reveal.is-visible:hover{
     transform: translateY(-10px)scale(1.02);
 }
 .project-card img{
@@ -429,7 +494,7 @@ section{
     padding: 2rem;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 1.5rem;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(247, 246, 246, 0.7);
     backdrop-filter: blur(8px);
     box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.15);
 }
@@ -456,12 +521,12 @@ section{
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .contact form label{
-    color: #fff;
+    color: #000000;
     font-size: clamp(14px, 1vw, 16px);
     font-weight: 600;
 }
 .contact form label span{
-    color: #cbd5e1;
+    color: #2a2c2e;
     font-weight: 400;
 }
 .contact form input::placeholder,
@@ -726,5 +791,14 @@ footer ul li a{
     }
     footer ul{
         gap: 1rem;
+    }
+}
+
+@media(prefers-reduced-motion: reduce){
+    .scroll-reveal-ready .scroll-reveal,
+    .scroll-reveal-ready .scroll-reveal.is-visible{
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }

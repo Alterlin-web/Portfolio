@@ -11,8 +11,8 @@ This is a static website with no build step or package installation required. Op
 ```text
 .
 ├── index.html       # Page content and portfolio data
-├── style.css        # Layout, typography, and responsive styles
-├── script.js        # Navigation and contact form behavior
+├── style.css        # Layout, typography, responsive styles, and animations
+├── script.js        # Navigation, project tabs, scroll reveals, and contact form behavior
 ├── Resume.pdf       # Downloadable CV
 └── images/
     ├── me.png       # Profile photo
@@ -23,17 +23,19 @@ This is a static website with no build step or package installation required. Op
 
 - Responsive navigation and layouts for desktop and mobile
 - About section with social profile links and an Open to Work badge
-- Education timeline, experience cards, and project gallery
+- Education timeline, experience cards, and project gallery with Recent, Finished, and Coming Soon tabs
+- Subtle scroll reveal animations that respect reduced-motion preferences
 - Contact form with submission status feedback
 - Automatically updated copyright year
 
 ## Updating the portfolio
 
 - Edit text, navigation links, social links, and project details in `index.html`.
+- Add or move project cards between the Recent and Finished tab panels in `index.html`. Update the Coming Soon panel when you are ready to showcase a new project.
 - Replace files in `images/` to update the profile or project images. Keep the existing filenames, or update their paths in `index.html`.
 - Replace `Resume.pdf` to update the downloadable CV, or change the download link in `index.html`.
-- Adjust colors, spacing, typography, and breakpoints in `style.css`.
-- Update navigation or contact form behavior in `script.js`.
+- Adjust colors, spacing, typography, breakpoints, and scroll animations in `style.css`.
+- Update navigation, project tab, scroll reveal, or contact form behavior in `script.js`.
 - Change the copyright start year in the inline script near the bottom of `index.html`.
 - To send contact messages to a different recipient, update the FormSubmit URL in the contact form's `action` attribute in `index.html`.
 
