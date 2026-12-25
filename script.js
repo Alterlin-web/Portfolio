@@ -87,7 +87,7 @@ contactForm.addEventListener('submit', async (event) => {
 
 // Reveal sections and cards as they enter the viewport.
 const revealTargets = document.querySelectorAll(
-    '.section-title, .timeline-item, .grid-card, .project-card, .contact form'
+    '.section-title, .timeline-item, .grid-card, .tech-card, .project-card, .contact form'
 );
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
