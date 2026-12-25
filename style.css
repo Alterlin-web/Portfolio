@@ -398,6 +398,26 @@ section{
     background-color: rgb(0, 0, 0);
     color: white;
 }
+.contact form .btn:disabled{
+    cursor: wait;
+    opacity: 0.7;
+}
+.contact form .form-status{
+    display: none;
+    margin: 1rem auto 0;
+    font-size: 1rem;
+    font-weight: 500;
+}
+.contact form .form-status.success,
+.contact form .form-status.error{
+    display: block;
+}
+.contact form .form-status.success{
+    color: #16834b;
+}
+.contact form .form-status.error{
+    color: #b42318;
+}
 /* .input-box{
     display: flex;
     flex-direction: column;

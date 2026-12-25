@@ -188,23 +188,25 @@
     <section class="contact" id="contact">
         
             <h2 class="section-title">Contact Me</h2>
-            <form action="">
+            <form action="https://formsubmit.co/ajax/29linhtet@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="New portfolio inquiry">
                 <div class="input-group">
                     <div class="input-box">
-                        <input type="text" placeholder="Full name">
-                        <input type="email" placeholder="Email">
+                        <input type="text" name="name" placeholder="Full name" autocomplete="name" required>
+                        <input type="email" name="email" placeholder="Email" autocomplete="email" required>
                         <!-- <i class="fa-solid fa-envelope"></i> -->
                     </div>
                     <div class="input-box">
-                        <input type="number" placeholder="Phone Number">
-                        <input type="text" placeholder="Subject">
+                        <input type="tel" name="phone" placeholder="Phone Number" autocomplete="tel">
+                        <input type="text" name="subject" placeholder="Subject">
                     </div>
                     
                 </div>
                 <div class="input-group-2">
-                    <textarea name="" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
+                    <textarea name="message" id="" cols="30" rows="10" placeholder="Your Message" required></textarea>
                     <!-- <div class="btn">Submit</div> -->
                     <input type="submit" value="Send message" class="btn">
+                    <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
                 </div>
             </form>
         
