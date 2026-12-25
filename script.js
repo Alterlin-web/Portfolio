@@ -2,6 +2,7 @@ const menuIcon = document.querySelector('#menu-icon');
 const navBarLinks = document.querySelector('.navbar');
 const navLinks = navBarLinks.querySelectorAll('a');
 
+// Keep the highlighted navigation link in sync with the current URL hash.
 const setActiveLink = (activeLink) => {
     navLinks.forEach((link) => {
         const isActive = link === activeLink;
@@ -30,6 +31,7 @@ menuIcon.onclick = () => {
     navBarLinks.classList.toggle('active');
 }
 
+// Close the mobile menu after a section is selected.
 navLinks.forEach((link) => {
     link.addEventListener('click', () => {
         setActiveLink(link);
@@ -37,6 +39,7 @@ navLinks.forEach((link) => {
     });
 });
 
+// Send the contact form as JSON and report the result beside the submit button.
 const contactForm = document.querySelector('.contact form');
 const contactFormStatus = document.querySelector('#contact-form-status');
 const contactSubmitButton = contactForm.querySelector('input[type="submit"]');

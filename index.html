@@ -10,6 +10,7 @@
 </head>
 
 <body>
+    <!-- Fixed site navigation -->
     <header class="header">
         <a href="#" class="logo">Lin Htet Zaw</a>
         <ul class="navbar">
@@ -23,9 +24,14 @@
         <i class="fa-solid fa-bars" id="menu-icon"></i>
         <a href="https://github.com/Alterlin-web" target="_blank" class="vist-btn">Visit GitHub</a>
     </header>
+
+    <!-- Profile, availability badge, and social links -->
     <section id="about" class="about">
         <div class="about-container">
-            <img src="images/me.png" alt="Profile Picture" class="profile-img">
+            <div class="profile-photo">
+                <img src="images/me.png" alt="Profile Picture" class="profile-img">
+                <span class="open-to-work-badge">Open to work</span>
+            </div>
             <div class="info-box">
                 <div class="text">
                     <h3>Hi, I'm</h3>
@@ -37,14 +43,21 @@
                     <div class="btn"><a href="#contact">Contact Me</a></div>
                 </div>
                 <div class="socials">
-                    <i class="fa-brands fa-github"></i>
-                    <i class="fa-brands fa-linkedin-in"></i>
+                    <a href="https://github.com/Alterlin-web" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub profile">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/lin-htet-zaw-25211a17a/" target="_blank"
+                        rel="noopener noreferrer" aria-label="LinkedIn profile">
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
 
         </div>
     </section>
 
+    <!-- Education timeline entries -->
     <section class="education" id="education">
         <h2 class="section-title">Education</h2>
         <div class="timeline-items">
@@ -60,7 +73,7 @@
                 <div class="timeline-dot"></div>
                 <div class="timeline-date">2017-2019</div>
                 <div class="timeline-content">
-                    <h3>University(Diploma)</h3>
+                    <h3>University (Diploma)</h3>
                     <p>Studied computer science and strengthened my programming and problem-solving skills.</p>
                 </div>
             </div>
@@ -91,6 +104,7 @@
         </div>
     </section>
 
+    <!-- Experience summary cards -->
     <section id="experience" class="experience">
         <h2 class="section-title">Experience</h2>
         <div class="experience-info">
@@ -119,6 +133,8 @@
             </div>
         </div>
     </section>
+
+    <!-- Project cards: update the image, title, description, and links together -->
     <section id="projects" class="projects">
         <h2 class="section-title">Recent Projects</h2>
         <div class="projects-grid">
@@ -185,6 +201,7 @@
         </div>
     </section>
 
+    <!-- Contact form fields are submitted by script.js -->
     <section class="contact" id="contact">
         
             <h2 class="section-title">Contact Me</h2>
@@ -192,26 +209,37 @@
                 <input type="hidden" name="_subject" value="New portfolio inquiry">
                 <div class="input-group">
                     <div class="input-box">
-                        <input type="text" name="name" placeholder="Full name" autocomplete="name" required>
-                        <input type="email" name="email" placeholder="Email" autocomplete="email" required>
-                        <!-- <i class="fa-solid fa-envelope"></i> -->
+                        <label for="contact-name">Full name</label>
+                        <input id="contact-name" type="text" name="name" placeholder="Your name" autocomplete="name"
+                            required>
                     </div>
                     <div class="input-box">
-                        <input type="tel" name="phone" placeholder="Phone Number" autocomplete="tel">
-                        <input type="text" name="subject" placeholder="Subject">
+                        <label for="contact-email">Email</label>
+                        <input id="contact-email" type="email" name="email" placeholder="you@example.com"
+                            autocomplete="email" required>
                     </div>
-                    
+                    <div class="input-box">
+                        <label for="contact-phone">Phone number <span>(optional)</span></label>
+                        <input id="contact-phone" type="tel" name="phone" placeholder="Your phone number"
+                            autocomplete="tel">
+                    </div>
+                    <div class="input-box">
+                        <label for="contact-subject">Subject <span>(optional)</span></label>
+                        <input id="contact-subject" type="text" name="subject" placeholder="What is this about?">
+                    </div>
                 </div>
                 <div class="input-group-2">
-                    <textarea name="message" id="" cols="30" rows="10" placeholder="Your Message" required></textarea>
-                    <!-- <div class="btn">Submit</div> -->
-                    <input type="submit" value="Send message" class="btn">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="message" rows="6"
+                        placeholder="Tell me a little about your project or question..." required></textarea>
+                    <input type="submit" value="Send Message" class="btn">
                     <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
                 </div>
             </form>
         
     </section>
 
+    <!-- Footer navigation and copyright -->
     <footer>
         <ul>
             <li>
@@ -234,11 +262,13 @@
     </footer>
 
     <script>
+        // Change this year to adjust the starting year shown in the copyright.
         const startYear = 2025;
         const currentYear = new Date().getFullYear();
         const el = document.getElementById("year");
         el.textContent = currentYear > startYear ? `${startYear}–${currentYear}` : `${currentYear}`;
     </script>
+    <!-- Mobile navigation and contact form behavior -->
     <script src="script.js"></script>
 </body>
 
