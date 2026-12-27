@@ -1,6 +1,6 @@
 # Lin Htet Zaw — Portfolio
 
-A responsive personal portfolio built with HTML, CSS, and vanilla JavaScript. It presents my profile, education, experience, projects, and a contact form.
+A responsive personal portfolio built with HTML, CSS, and vanilla JavaScript. It presents my profile, education, development journey, skills, projects, and a contact form.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ This is a static website with no build step or package installation required. Op
 .
 ├── index.html       # Page content and portfolio data
 ├── style.css        # Layout, typography, responsive styles, and animations
-├── script.js        # Navigation, project tabs, scroll reveals, and contact form behavior
+├── script.js        # Page loading, navigation, project tabs, scroll reveals, and contact form behavior
 ├── Resume.pdf       # Downloadable CV
 └── images/
     ├── me.png       # Profile photo
@@ -22,17 +22,19 @@ This is a static website with no build step or package installation required. Op
 ## Features
 
 - Responsive navigation and layouts for desktop and mobile
+- Standalone floating dark mode toggle with system-theme detection and a saved preference
 - About section with social profile links and an automatically animated Open to Work badge with a text reveal and echo ring
 - Echo-ring effects on the Download CV and Visit GitHub buttons when hovered or focused
-- Education timeline, experience cards, a tech stack section, and project gallery with Recent, Finished, and Coming Soon tabs
+- Education timeline, a personal development journey, a skills and learning section, and a tabbed project gallery
 - Animations that respect reduced-motion preferences
+- Responsive skeleton loading screen shown while the page and its assets load
 - Contact form with submission status feedback
 - Automatically updated copyright year
 
 ## Updating the portfolio
 
 - Edit text, navigation links, social links, and project details in `index.html`.
-- Add or move project cards between the Recent and Finished tab panels in `index.html`. Update the Coming Soon panel when you are ready to showcase a new project.
+- Add or move project cards between the Featured, Daily Builds, and Coming Soon tab panels in `index.html`.
 - Replace files in `images/` to update the profile or project images. Keep the existing filenames, or update their paths in `index.html`.
 - Replace `Resume.pdf` to update the downloadable CV, or change the download link in `index.html`.
 - Adjust colors, spacing, typography, breakpoints, and animations in `style.css`.

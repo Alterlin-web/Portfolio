@@ -4,44 +4,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Website</title>
+    <meta name="description"
+        content="Lin Htet Zaw is an aspiring full-stack developer building practical web projects while learning the MERN stack.">
+    <title>Lin Htet Zaw | Aspiring Full-stack Developer</title>
+    <script>
+        (() => {
+            let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+            try {
+                const savedTheme = window.localStorage.getItem('portfolio-theme');
+                if (savedTheme === 'dark' || savedTheme === 'light') {
+                    theme = savedTheme;
+                }
+            } catch (error) {
+                console.error('Unable to read the saved theme preference:', error);
+            }
+
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 
 <body>
+    <div class="page-loader" id="page-loader" role="status" aria-label="Loading portfolio">
+        <div class="loader-skeleton" aria-hidden="true">
+            <div class="loader-header">
+                <span class="skeleton-shape loader-brand"></span>
+                <div class="loader-nav">
+                    <span class="skeleton-shape"></span>
+                    <span class="skeleton-shape"></span>
+                    <span class="skeleton-shape"></span>
+                    <span class="skeleton-shape"></span>
+                </div>
+                <span class="skeleton-shape loader-action"></span>
+            </div>
+            <div class="loader-main">
+                <div class="loader-hero">
+                    <span class="skeleton-shape loader-avatar"></span>
+                    <div class="loader-intro">
+                        <span class="skeleton-shape loader-line loader-line-short"></span>
+                        <span class="skeleton-shape loader-line loader-line-heading"></span>
+                        <span class="skeleton-shape loader-line loader-line-medium"></span>
+                        <div class="loader-buttons">
+                            <span class="skeleton-shape"></span>
+                            <span class="skeleton-shape"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="loader-section">
+                    <span class="skeleton-shape loader-section-title"></span>
+                    <div class="loader-cards">
+                        <span class="skeleton-shape loader-card"></span>
+                        <span class="skeleton-shape loader-card"></span>
+                        <span class="skeleton-shape loader-card"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span class="loader-sr-only">Loading portfolio...</span>
+    </div>
     <!-- Fixed site navigation -->
     <header class="header">
         <a href="#" class="logo">Lin Htet Zaw</a>
         <ul class="navbar">
             <li><a href="#about">About</a></li>
             <li><a href="#education">Education</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <!-- <li><a href="#tech-stack">Tech Stack</a></li> -->
+            <li><a href="#experience">Journey</a></li>
+            <li><a href="#tech-stack">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
 
         </ul>
         <i class="fa-solid fa-bars" id="menu-icon"></i>
-        <a href="https://github.com/Alterlin-web" target="_blank" class="vist-btn">Visit GitHub</a>
+        <a href="https://github.com/Alterlin-web" target="_blank" rel="noopener noreferrer" class="vist-btn">Visit GitHub</a>
     </header>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"
+        title="Switch to dark mode" aria-pressed="false">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    </button>
 
     <!-- Profile, availability badge, and social links -->
     <section id="about" class="about">
         <div class="about-container">
             <div class="profile-photo">
-                <img src="images/me.png" alt="Profile Picture" class="profile-img">
+                <img src="images/me.png" alt="Lin Htet Zaw" class="profile-img">
                 <span class="open-to-work-badge"><span class="open-to-work-badge-text">#Open to work</span></span>
             </div>
             <div class="info-box">
                 <div class="text">
-                    <h3>Hi, I'm</h3>
+                    <p class="hero-greeting">Hi, I'm</p>
                     <h1>Lin Htet Zaw</h1>
-                    <span>Junior Web Developer</span>
+                    <h2 class="role-title">Aspiring Full-stack Developer</h2>
+                    <p class="intro-copy">Learning the MERN stack and building practical web projects through a daily challenge.</p>
                 </div>
                 <div class="btn-group">
                     <div class="btn cv-download-btn"><a href="./Resume.pdf" download="Resume">Download CV</a></div>
-                    <div class="btn"><a href="#contact">Contact Me</a></div>
+                    <div class="btn"><a href="#projects">View Projects</a></div>
                 </div>
                 <div class="socials">
                     <a href="https://github.com/Alterlin-web" target="_blank" rel="noopener noreferrer"
@@ -88,14 +148,6 @@
             </div>
             <div class="timeline-item">
                 <div class="timeline-dot"></div>
-                <div class="timeline-date">2022-2024</div>
-                <div class="timeline-content">
-                    <h3>Wordpress Developer</h3>
-                    <p>Worked on web development projects and continued growing as a developer.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
                 <div class="timeline-date">2024-2026</div>
                 <div class="timeline-content">
                     <h3>University (BSc:Botany)</h3>
@@ -105,39 +157,31 @@
         </div>
     </section>
 
-    <!-- Experience summary cards -->
+    <!-- Personal development experience and learning -->
     <section id="experience" class="experience">
-        <h2 class="section-title">Experience</h2>
+        <h2 class="section-title">Development Journey</h2>
         <div class="experience-info">
             <div class="grid">
                 <div class="grid-card">
                     <i class="fa-solid fa-code"></i>
-                    <span>Web Developer</span>
-                    <h3>1+ Years</h3>
-                    <p>Worked on various web development projects, gaining experience in HTML, CSS, JavaScript, and
-                        responsive design.</p>
+                    <span>Web Development</span>
+                    <h3>1+ years of personal projects</h3>
+                    <p>Building responsive, interactive websites with HTML, CSS, and JavaScript while strengthening my development skills.</p>
                 </div>
                 <div class="grid-card">
                     <i class="fa-brands fa-wordpress"></i>
-                    <span>Wordpress Developer</span>
-                    <h3>2+ Years</h3>
-                    <p>Developed and maintained WordPress websites, customizing themes and plugins to meet client
-                        requirements.</p>
-                </div>
-                <div class="grid-card">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span>Graduate</span>
-                    <h3>BSc.Hons: Computer Science</h3>
-                    <p>Completed a degree in Computer Science, gaining a strong foundation in programming and software
-                        development.</p>
+                    <span>WordPress Developer</span>
+                    <h3>2 years of experience · 2022–2024</h3>
+                    <p>Built personal WordPress websites and projects, developing practical experience with the platform.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Technologies used across my web development projects -->
+    <!-- Skills and current learning path -->
     <section id="tech-stack" class="tech-stack">
-        <h2 class="section-title">Tech Stack</h2>
+        <h2 class="section-title">Skills &amp; Learning</h2>
+        <p class="section-description">Tools and technologies I can use and discuss, alongside the areas I’m learning next.</p>
         <div class="tech-stack-grid">
             <div class="tech-card">
                 <i class="fa-brands fa-html5" aria-hidden="true"></i>
@@ -160,6 +204,10 @@
                 <h3>Node.js</h3>
             </div>
             <div class="tech-card">
+                <i class="fa-solid fa-server" aria-hidden="true"></i>
+                <h3>Express</h3>
+            </div>
+            <div class="tech-card">
                 <i class="fa-solid fa-database" aria-hidden="true"></i>
                 <h3>MySQL</h3>
             </div>
@@ -168,105 +216,98 @@
                 <h3>MongoDB</h3>
             </div>
             <div class="tech-card">
-                <i class="fa-brands fa-wordpress" aria-hidden="true"></i>
-                <h3>WordPress</h3>
-            </div>
-            <div class="tech-card">
                 <i class="fa-brands fa-bootstrap" aria-hidden="true"></i>
                 <h3>Bootstrap</h3>
             </div>
             <div class="tech-card">
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
-                <h3>GitHub</h3>
+                <h3>Git &amp; GitHub</h3>
             </div>
         </div>
+        <p class="learning-path"><strong>Currently learning:</strong> building full-stack applications with the MERN stack. <strong>Next:</strong> Java EE and Spring.</p>
     </section>
 
-    <!-- Project cards: update the image, title, description, and links together -->
+    <!-- Featured work and projects from the daily-build challenge -->
     <section id="projects" class="projects">
         <h2 class="section-title">Projects</h2>
+        <p class="section-description">Selected projects and small builds that show my progress toward full-stack development.</p>
         <div class="project-tabs" role="tablist" aria-label="Project categories">
-            <button class="project-tab" id="recent-tab" type="button" role="tab" aria-selected="true"
-                aria-controls="recent-projects">Recent</button>
-            <button class="project-tab" id="finished-tab" type="button" role="tab" aria-selected="false"
-                aria-controls="finished-projects" tabindex="-1">Finished</button>
+            <button class="project-tab" id="featured-tab" type="button" role="tab" aria-selected="true"
+                aria-controls="featured-projects">Featured</button>
+            <button class="project-tab" id="daily-builds-tab" type="button" role="tab" aria-selected="false"
+                aria-controls="daily-builds" tabindex="-1">Daily Builds</button>
             <button class="project-tab" id="coming-soon-tab" type="button" role="tab" aria-selected="false"
                 aria-controls="coming-soon-projects" tabindex="-1">Coming Soon</button>
         </div>
-        <div class="project-panel" id="recent-projects" role="tabpanel" aria-labelledby="recent-tab" tabindex="0">
+        <div class="project-panel" id="featured-projects" role="tabpanel" aria-labelledby="featured-tab" tabindex="0">
             <div class="projects-grid">
-                <div class="project-card">
-                    <img src="images/1.jpg" alt="Project 1">
-                    <h3>Animated Website</h3>
+                <article class="project-card">
+                    <img src="images/5.jpg" alt="Preview of an API-powered photo gallery">
+                    <h4>Infinity Scroll</h4>
+                    <p>A guided project I extended with API photo fetching, infinite scroll, and loading/error states using JavaScript and CSS.</p>
+                    <div class="btn-group">
+                        <div class="btn"><a href="https://alterlin-web.github.io/infinity-scroll/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/infinity-scroll" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="images/1.jpg" alt="Preview of the Animated Website project">
+                    <h4>Animated Website</h4>
                     <p>A modern animated website built with HTML, CSS, and JavaScript.</p>
                     <div class="btn-group">
-                        <div class="btn"><a href="https://alterlin-web.github.io/Animated-website/" target="_blank">Live
-                                Demo</a></div>
-                        <div class="btn"><a href="https://github.com/Alterlin-web/Animated-website" target="_blank">Github Repo</a></div>
+                        <div class="btn"><a href="https://alterlin-web.github.io/Animated-website/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/Animated-website" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
                     </div>
-                </div>
-                <div class="project-card">
-                    <img src="images/5.jpg" alt="Project 2">
-                    <h3>Infinity Scroll</h3>
-                    <p>A responsive infinite scroll implementation using JavaScript and CSS.</p>
-                    <div class="btn-group">
-                        <div class="btn"><a href="https://alterlin-web.github.io/infinity-scroll/" target="_blank">Live
-                                Demo</a></div>
-                        <div class="btn"><a href="https://github.com/Alterlin-web/infinity-scroll" target="_blank">Github Repo</a></div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="images/6.jpg" alt="Project 3">
-                    <h3>Dice Game</h3>
-                    <p>A simple dice game built with HTML, CSS, and JavaScript.</p>
-                    <div class="btn-group">
-                        <div class="btn"><a href="https://alterlin-web.github.io/Dice-Game/" target="_blank">Live Demo</a>
-                        </div>
-                        <div class="btn"><a href="https://github.com/Alterlin-web/Dice-Game" target="_blank">Github Repo</a></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="project-panel" id="finished-projects" role="tabpanel" aria-labelledby="finished-tab" tabindex="0"
-            hidden>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <img src="images/2.jpg" alt="Project 4">
-                    <h3>Animated Website</h3>
-                    <p>A modern animated website built with HTML, CSS, and JavaScript.</p>
-                    <div class="btn-group">
-                        <div class="btn"><a href="https://alterlin-web.github.io/TinDog-Bootstrap/" target="_blank">Live
-                                Demo</a></div>
-                        <div class="btn"><a href="https://github.com/Alterlin-web/TinDog-Bootstrap" target="_blank">Github Repo</a></div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="images/3.jpg" alt="Project 5">
-                    <h3>Quote Generator</h3>
+                </article>
+                <article class="project-card">
+                    <img src="images/3.jpg" alt="Preview of the Quote Generator project">
+                    <h4>Quote Generator</h4>
                     <p>A simple app that displays inspiring quotes with each click.</p>
                     <div class="btn-group">
-                        <div class="btn"><a href="https://alterlin-web.github.io/quote-generator/" target="_blank">Live
-                                Demo</a></div>
-                        <div class="btn"><a href="https://github.com/Alterlin-web/quote-generator" target="_blank">Github Repo</a></div>
+                        <div class="btn"><a href="https://alterlin-web.github.io/quote-generator/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/quote-generator" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
                     </div>
-                </div>
-                <div class="project-card">
-                    <img src="images/4.jpg" alt="Project 6">
-                    <h3>Picture in picture</h3>
-                    <p>A simple app that lets you watch videos in a floating window while browsing.</p>
+                </article>
+            </div>
+        </div>
+        <div class="project-panel" id="daily-builds" role="tabpanel" aria-labelledby="daily-builds-tab" tabindex="0"
+            hidden>
+            <p class="project-group-description">Small projects from my ongoing project-a-day challenge.</p>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <img src="images/6.jpg" alt="Preview of the Dice Game project">
+                    <h4>Dice Game</h4>
+                    <p>A simple dice game built with HTML, CSS, and JavaScript.</p>
                     <div class="btn-group">
-                        <div class="btn"><a href="https://alterlin-web.github.io/picture-in-picture/" target="_blank">Live
-                                Demo</a></div>
-                        <div class="btn"><a href="https://github.com/Alterlin-web/picture-in-picture" target="_blank">Github Repo</a></div>
+                        <div class="btn"><a href="https://alterlin-web.github.io/Dice-Game/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/Dice-Game" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
                     </div>
-                </div>
+                </article>
+                <article class="project-card">
+                    <img src="images/2.jpg" alt="Preview of the TinDog Bootstrap website">
+                    <h4>TinDog Bootstrap Website</h4>
+                    <p>A responsive landing page built with Bootstrap.</p>
+                    <div class="btn-group">
+                        <div class="btn"><a href="https://alterlin-web.github.io/TinDog-Bootstrap/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/TinDog-Bootstrap" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="images/4.jpg" alt="Preview of the Picture in Picture project">
+                    <h4>Picture in Picture</h4>
+                    <p>A small app that lets you watch a video in a floating window while browsing.</p>
+                    <div class="btn-group">
+                        <div class="btn"><a href="https://alterlin-web.github.io/picture-in-picture/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+                        <div class="btn"><a href="https://github.com/Alterlin-web/picture-in-picture" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
+                    </div>
+                </article>
             </div>
         </div>
         <div class="project-panel" id="coming-soon-projects" role="tabpanel" aria-labelledby="coming-soon-tab"
             tabindex="0" hidden>
             <div class="project-coming-soon">
-                <h3>Coming Soon Project</h3>
-                <p>New projects are on the way. Check back soon!</p>
+                <h3>Full-stack projects are on my roadmap</h3>
+                <p>I’m continuing to learn the MERN stack and plan to add new projects here.</p>
             </div>
         </div>
     </section>
@@ -319,10 +360,10 @@
                 <a href="#education">Education</a>
             </li>
             <li>
-                <a href="#experience">Experience</a>
+                <a href="#experience">Journey</a>
             </li>
             <li>
-                <a href="#tech-stack">Tech Stack</a>
+                <a href="#tech-stack">Skills</a>
             </li>
             <li>
                 <a href="#projects">Projects</a>
