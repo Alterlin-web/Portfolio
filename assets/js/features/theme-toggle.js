@@ -2,10 +2,14 @@
   function initThemeToggle() {
     const themeToggle = document.querySelector("#theme-toggle");
     const themeIcon = themeToggle?.querySelector("i");
+    const profileImage = document.querySelector(".profile-img");
     if (!themeToggle || !themeIcon) return;
 
     const applyTheme = (theme, savePreference = false) => {
       const isDark = theme === "dark";
+      if (profileImage) {
+        profileImage.src = isDark ? "images/blackme.png" : "images/me.png";
+      }
       const actionLabel = isDark
         ? "Switch to light mode"
         : "Switch to dark mode";

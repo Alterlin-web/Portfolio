@@ -1,16 +1,30 @@
 /* Global reset and fluid typography */
 :root{
     color-scheme: light;
+    --font-body: "DM Sans", "Segoe UI", sans-serif;
+    --font-display: "Space Grotesk", "Segoe UI", sans-serif;
 }
 
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-body);
     text-decoration: none;
     scroll-behavior: smooth;
     list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
 }
 
 html{
@@ -19,7 +33,7 @@ html{
 
 body{
     font-size: clamp(14px, calc(0.3125vw + 13px), 16px);
-    line-height: 1.5;
+    line-height: 1.65;
 }
 
 /* Initial page-loading skeleton */
@@ -192,8 +206,10 @@ header{
 .logo{
     display: inline-block;
     color: #fff;
+    font-family: var(--font-display);
     font-size: 1.3rem;
     font-weight: 600;
+    letter-spacing: -0.04em;
     text-wrap: nowrap;
     transition: 0.3s ease-in-out;
 }
@@ -569,20 +585,26 @@ footer.rubber-band-settling{
     gap: 1.5rem;
 }
 .info-box .hero-greeting{
-    font-size: 1.8rem;
-    font-weight:500;
-    opacity: 0.8;
+    color: #64748b;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 .info-box h1{
-    font-size:3rem;
-    font-weight: 600;
+    font-size: clamp(3rem, 6.4vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.065em;
+    text-wrap: balance;
 }
 .info-box .role-title{
     background: linear-gradient(to right,rgb(11, 237, 173),rgb(18, 73, 237));
     background-clip: text;
     color: transparent;
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 3.4vw, 2rem);
     font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
 }
 .info-box .role-title.typewriter-active::after{
     content: "";
@@ -604,10 +626,10 @@ footer.rubber-band-settling{
     }
 }
 .info-box .intro-copy{
-    max-width: 38rem;
+    max-width: 34rem;
     color: #475569;
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 1.1rem;
+    line-height: 1.75;
 }
 .btn-group{
     display:flex;
@@ -662,8 +684,9 @@ footer.rubber-band-settling{
 }
 .section-title{
     text-align: center;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 600;
+    font-size: clamp(2.3rem, 5vw, 3.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.055em;
     margin-bottom: 3rem;
 }
 .section-description{
@@ -671,7 +694,8 @@ footer.rubber-band-settling{
     margin: -1.75rem auto 3rem;
     color: #475569;
     text-align: center;
-    line-height: 1.7;
+    font-size: 1.05rem;
+    line-height: 1.75;
 }
 .learning-path{
     max-width: 52rem;
