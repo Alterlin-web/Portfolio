@@ -6,11 +6,12 @@
 
     const roles = [
       "Aspiring Full-stack Developer",
+      "Backend Developer",
       "Frontend Developer",
       "WordPress Developer",
     ];
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     if (prefersReducedMotion) return;
 
