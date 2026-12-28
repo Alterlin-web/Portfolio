@@ -10,13 +10,18 @@ This is a static website with no build step or package installation required. Op
 
 ```text
 .
-├── index.html       # Page content and portfolio data
-├── style.css        # Layout, typography, responsive styles, and animations
-├── script.js        # Page loading, navigation, project tabs, scroll reveals, and contact form behavior
-├── Resume.pdf       # Downloadable CV
+├── index.html             # Page content and portfolio data
+├── assets/
+│   ├── css/
+│   │   └── style.css      # Layout, typography, responsive styles, and animations
+│   └── js/
+│       ├── main.js        # Navigation, tabs, loading, contact form, and page behavior
+│       └── theme.js       # Applies the saved or system theme before styles load
+├── Resume.pdf             # Downloadable CV
 └── images/
     ├── me.png       # Profile photo
-    └── 1.jpg through 6.jpg
+    ├── 1.jpg through 6.jpg
+    └── 7.png
 ```
 
 ## Features
@@ -37,9 +42,9 @@ This is a static website with no build step or package installation required. Op
 - Add or move project cards between the Featured, Daily Builds, and Coming Soon tab panels in `index.html`.
 - Replace files in `images/` to update the profile or project images. Keep the existing filenames, or update their paths in `index.html`.
 - Replace `Resume.pdf` to update the downloadable CV, or change the download link in `index.html`.
-- Adjust colors, spacing, typography, breakpoints, and animations in `style.css`.
-- Update navigation, project tab, scroll reveal, or contact form behavior in `script.js`.
-- Change the copyright start year in the inline script near the bottom of `index.html`.
+- Adjust colors, spacing, typography, breakpoints, and animations in `assets/css/style.css`.
+- Update navigation, project tabs, scroll reveals, contact form behavior, and the copyright year in `assets/js/main.js`.
+- Change the copyright start year near the top of `assets/js/main.js`.
 - To send contact messages to a different recipient, update the FormSubmit URL in the contact form's `action` attribute in `index.html`.
 
 ## Deployment
