@@ -547,6 +547,25 @@ footer.rubber-band-settling{
     font-size: 2rem;
     font-weight: 500;
 }
+.info-box .role-title.typewriter-active::after{
+    content: "";
+    display: inline-block;
+    width: 0.1em;
+    height: 0.95em;
+    margin-left: 0.15em;
+    vertical-align: -0.08em;
+    background: linear-gradient(
+        to bottom,
+        rgb(11, 237, 173),
+        rgb(18, 73, 237)
+    );
+    animation: typewriter-caret 0.8s steps(2, end) infinite;
+}
+@keyframes typewriter-caret{
+    50%{
+        opacity: 0;
+    }
+}
 .info-box .intro-copy{
     max-width: 38rem;
     color: #475569;
@@ -1186,6 +1205,9 @@ footer ul li a{
     .open-to-work-badge-text{
         animation: none !important;
         clip-path: none;
+    }
+    .info-box .role-title.typewriter-active::after{
+        animation: none;
     }
     .open-to-work-badge::before{
         animation: none;
