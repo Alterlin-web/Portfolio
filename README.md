@@ -12,7 +12,7 @@ A responsive personal portfolio built with HTML, CSS, and vanilla JavaScript. It
 - Accessible status messages and form feedback
 - Featured, daily-build, and coming-soon project galleries
 - Downloadable resume
-- Contact form powered by FormSubmit
+- Contact form powered by Web3Forms
 - Automatically updated copyright year
 
 ## Technology
@@ -22,7 +22,7 @@ A responsive personal portfolio built with HTML, CSS, and vanilla JavaScript. It
 - Vanilla JavaScript
 - Google Fonts
 - Font Awesome
-- FormSubmit AJAX
+- Web3Forms
 
 This is a static project with no build step, package installation, or framework required.
 
@@ -100,9 +100,9 @@ When changing image filenames, update all matching references in `index.html` an
 
 ## Contact form
 
-The contact form sends JSON to the FormSubmit AJAX endpoint configured in `index.html`. The submission behavior, loading state, success message, and error handling are implemented in `assets/js/features/contact-form.js`.
+The contact form sends JSON to the Web3Forms endpoint configured in `index.html`. The submission behavior, loading state, success message, error handling, and email-app fallback are implemented in `assets/js/features/contact-form.js`.
 
-The form requires an internet connection and must use a valid FormSubmit endpoint. Before publishing under a new recipient email, update the form action and test the submission.
+The form requires an internet connection and uses a frontend-visible Web3Forms access key. Restrict that key to the portfolio domains in the Web3Forms dashboard and enable available spam-protection controls.
 
 ## Deployment
 
