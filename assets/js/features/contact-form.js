@@ -3,7 +3,7 @@
     const contactForm = document.querySelector(".contact form");
     const contactFormStatus = document.querySelector("#contact-form-status");
     const contactSubmitButton = contactForm?.querySelector(
-      'input[type="submit"]'
+      'button[type="submit"]'
     );
     if (!contactForm || !contactFormStatus || !contactSubmitButton) return;
 
@@ -13,8 +13,8 @@
       contactFormStatus.className = "form-status";
       contactSubmitButton.disabled = true;
 
-      const submitLabel = contactSubmitButton.value;
-      contactSubmitButton.value = "Sending...";
+      const submitLabel = contactSubmitButton.textContent;
+      contactSubmitButton.textContent = "Sending...";
 
       try {
         const response = await fetch(contactForm.action, {
@@ -50,7 +50,7 @@
         contactFormStatus.classList.add("error");
       } finally {
         contactSubmitButton.disabled = false;
-        contactSubmitButton.value = submitLabel;
+        contactSubmitButton.textContent = submitLabel;
       }
     });
   }
