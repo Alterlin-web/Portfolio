@@ -935,6 +935,10 @@ footer.rubber-band-settling{
     outline: 3px solid #1249ed;
     outline-offset: 3px;
 }
+.project-tab:focus-visible{
+    position: relative;
+    z-index: 1;
+}
 .project-panel{
     width: 100%;
     max-width: 1200px;
@@ -1043,14 +1047,22 @@ footer.rubber-band-settling{
 @media(max-width:600px){
     .project-tabs{
         width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        justify-content: flex-start;
-        scrollbar-width: thin;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        flex-wrap: initial;
+        overflow: visible;
+        gap: 0.2rem;
+        padding: 0.25rem;
+        border-radius: 1.25rem;
     }
     .project-tab{
-        flex: 1 0 auto;
-        padding: 0.65rem 0.85rem;
+        min-width: 0;
+        padding: 0.65rem 0.35rem;
+        border-radius: 1rem;
+        font-size: 0.78rem;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
     }
     .project-card{
         padding: 1rem;

@@ -1,21 +1,66 @@
 # Lin Htet Zaw — Portfolio
 
-A responsive personal portfolio built with HTML, CSS, and vanilla JavaScript. It presents my profile, education, development journey, skills, projects, and a contact form.
+A responsive personal portfolio built with HTML, CSS, and vanilla JavaScript. It presents my profile, education, development journey, skills, projects, downloadable resume, and a contact form.
+
+## Features
+
+- Responsive desktop and mobile layouts
+- Light and dark themes with system-theme detection and saved preferences
+- Mobile navigation with keyboard and outside-click handling
+- Animated typewriter, scroll reveals, project tabs, loading screen, and hover effects
+- Reduced-motion support for animations
+- Accessible status messages and form feedback
+- Featured, daily-build, and coming-soon project galleries
+- Downloadable resume
+- Contact form powered by FormSubmit
+- Automatically updated copyright year
+
+## Technology
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Google Fonts
+- Font Awesome
+- FormSubmit AJAX
+
+This is a static project with no build step, package installation, or framework required.
 
 ## Run locally
 
-This is a static website with no build step or package installation required. Open `index.html` in a browser, or run it with a local static server such as the VS Code Live Server extension.
+### Option 1: Open directly
+
+Open `index.html` in a browser.
+
+### Option 2: Use a local server
+
+Run a local static server from the project directory. For example, with VS Code:
+
+1. Install the Live Server extension.
+2. Open the project folder.
+3. Right-click `index.html`.
+4. Select **Open with Live Server**.
+
+You can also use any other static server, such as:
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
 
 ## Project structure
 
 ```text
 .
-├── index.html             # Page content and portfolio data
+├── index.html
+├── README.md
+├── Resume.pdf
 ├── assets/
 │   ├── css/
-│   │   └── style.css      # Layout, typography, responsive styles, and animations
+│   │   └── style.css
 │   └── js/
-│       ├── theme.js       # Applies the saved or system theme before styles load
+│       ├── theme.js
 │       └── features/
 │           ├── contact-form.js
 │           ├── copyright-year.js
@@ -26,38 +71,56 @@ This is a static website with no build step or package installation required. Op
 │           ├── scroll-reveal.js
 │           ├── theme-toggle.js
 │           └── typewriter.js
-├── Resume.pdf             # Downloadable CV
 └── images/
-    ├── me.png       # Profile photo
-    ├── 1.jpg through 6.jpg
+    ├── me.png
+    ├── blackme.png
+    ├── 1.jpg
+    ├── 2.jpg
+    ├── 3.jpg
+    ├── 4.jpg
+    ├── 5.jpg
+    ├── 6.jpg
     └── 7.png
 ```
 
-## Features
+## Customization
 
-- Responsive navigation and layouts for desktop and mobile
-- Standalone floating dark mode toggle with system-theme detection and a saved preference
-- About section with social profile links and an automatically animated Open to Work badge with a text reveal and echo ring
-- Echo-ring effects on the Download CV and Visit GitHub buttons when hovered or focused
-- A damped rubber-band pull when scrolling past the top or bottom page edge, with reduced-motion support
-- An infinite typewriter cycle through three About section roles, with reduced-motion support
-- Education timeline, a personal development journey, a skills and learning section, and a tabbed project gallery
-- Animations that respect reduced-motion preferences
-- Responsive skeleton loading screen shown while the page and its assets load
-- Contact form with submission status feedback
-- Automatically updated copyright year
+| What to change | File or location |
+| --- | --- |
+| Page text, links, profile details, and projects | `index.html` |
+| Contact form recipient | `action` attribute in the contact form in `index.html` |
+| Colors, spacing, typography, breakpoints, and animations | `assets/css/style.css` |
+| Theme initialization | `assets/js/theme.js` |
+| Individual interactive behavior | Matching file in `assets/js/features/` |
+| Profile image or project images | `images/` and the corresponding paths in `index.html` |
+| Resume | Replace `Resume.pdf` or update its link in `index.html` |
+| Copyright starting year | `assets/js/features/copyright-year.js` |
 
-## Updating the portfolio
+When changing image filenames, update all matching references in `index.html` and `assets/js/features/theme-toggle.js`.
 
-- Edit text, navigation links, social links, and project details in `index.html`.
-- Add or move project cards between the Featured, Daily Builds, and Coming Soon tab panels in `index.html`.
-- Replace files in `images/` to update the profile or project images. Keep the existing filenames, or update their paths in `index.html`.
-- Replace `Resume.pdf` to update the downloadable CV, or change the download link in `index.html`.
-- Adjust colors, spacing, typography, breakpoints, and animations in `assets/css/style.css`.
-- Update each behavior in its matching file under `assets/js/features/`.
-- Change the copyright start year near the top of `assets/js/features/copyright-year.js`.
-- To send contact messages to a different recipient, update the FormSubmit URL in the contact form's `action` attribute in `index.html`.
+## Contact form
+
+The contact form sends JSON to the FormSubmit AJAX endpoint configured in `index.html`. The submission behavior, loading state, success message, and error handling are implemented in `assets/js/features/contact-form.js`.
+
+The form requires an internet connection and must use a valid FormSubmit endpoint. Before publishing under a new recipient email, update the form action and test the submission.
 
 ## Deployment
 
-Deploy the project files to any static web host, such as GitHub Pages. Publish the repository root; no build command is needed. Font Awesome icons are loaded from a CDN, so an internet connection is needed for those icons.
+This project can be deployed to any static web host.
+
+For GitHub Pages:
+
+1. Push the project to a GitHub repository.
+2. Open the repository **Settings**.
+3. Go to **Pages**.
+4. Select the branch and repository root as the deployment source.
+5. Save the settings and open the generated Pages URL.
+
+No build command is required. Google Fonts and Font Awesome are loaded from CDNs, so those resources require an internet connection.
+
+## Maintenance notes
+
+- Keep `index.html` and `assets/js/theme.js` synchronized when changing theme-related image or data attributes.
+- Test mobile navigation and project tabs after editing their markup.
+- Test the contact form after changing its endpoint or field names.
+- Check the layout at common desktop, tablet, and mobile widths.
