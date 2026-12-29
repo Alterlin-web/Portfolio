@@ -88,7 +88,7 @@ Then open `http://localhost:8000`.
 | What to change | File or location |
 | --- | --- |
 | Page text, links, profile details, and projects | `index.html` |
-| Contact form recipient | `action` attribute in the contact form in `index.html` |
+| Contact form recipient or service | Web3Forms configuration in `index.html` and fallback email in `assets/js/features/contact-form.js` |
 | Colors, spacing, typography, breakpoints, and animations | `assets/css/style.css` |
 | Theme initialization | `assets/js/theme.js` |
 | Individual interactive behavior | Matching file in `assets/js/features/` |
@@ -100,9 +100,48 @@ When changing image filenames, update all matching references in `index.html` an
 
 ## Contact form
 
-The contact form sends JSON to the Web3Forms endpoint configured in `index.html`. The submission behavior, loading state, success message, error handling, and email-app fallback are implemented in `assets/js/features/contact-form.js`.
+The contact form uses Web3Forms and submits its fields as JSON to
+`https://api.web3forms.com/submit`.
 
-The form requires an internet connection and uses a frontend-visible Web3Forms access key. Restrict that key to the portfolio domains in the Web3Forms dashboard and enable available spam-protection controls.
+It includes:
+
+- Full name
+- Email address
+- Phone number (optional)
+- Subject (optional)
+- Message
+
+The form behavior is implemented in
+`assets/js/features/contact-form.js` and provides:
+
+- Required-field validation
+- A disabled submit button and `Sending...` label while submitting
+- A 15-second request timeout
+- Success feedback and automatic form reset after delivery
+- Error feedback if delivery fails
+- An email-app fallback that opens a pre-filled draft when automatic delivery is unavailable
+- Accessible status messages using `role="status"` and `aria-live="polite"`
+
+The Web3Forms access key and endpoint are configured in `index.html`. The form
+uses `from_name` for the contact email's source label and assigns a default
+subject when the subject field is empty.
+
+The Web3Forms access key is public frontend configuration and will be visible
+to visitors. Restrict it to the portfolio's domains in the Web3Forms dashboard
+and enable available spam protection, rate limiting, or reCAPTCHA options.
+Do not put private API secrets or sensitive credentials in this static site.
+
+To use a different recipient or Web3Forms account:
+
+1. Generate or obtain a Web3Forms access key.
+2. Replace the `access_key` value in `index.html`.
+3. Update the direct email address and email fallback address in `index.html`
+   and `assets/js/features/contact-form.js`.
+4. Restrict the key to the portfolio domains in the Web3Forms dashboard.
+5. Deploy the site and test the form using an allowed domain.
+5. Enable available spam protection and test both successful and failed submissions.
+
+The form requires an internet connection. Web3Forms access keys are frontend configuration and may be visible in the page source, so domain restrictions and spam controls should be used.
 
 ## Deployment
 
