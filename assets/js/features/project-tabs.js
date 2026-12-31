@@ -7,9 +7,8 @@
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const isMobile = window.matchMedia("(max-width: 600px)").matches;
 
-    if (cards.length === 0 || prefersReducedMotion || isMobile) return;
+    if (cards.length === 0 || prefersReducedMotion) return;
 
     let frameRequested = false;
     let sectionOffsets = [];
@@ -30,6 +29,12 @@
 
       cards.forEach((card, index) => {
         if (index === cards.length - 1) {
+          card.style.setProperty("--stack-scale", "1");
+          card.style.setProperty("--stack-offset", "0px");
+          return;
+        }
+
+        if (window.matchMedia("(max-width: 600px)").matches) {
           card.style.setProperty("--stack-scale", "1");
           card.style.setProperty("--stack-offset", "0px");
           return;

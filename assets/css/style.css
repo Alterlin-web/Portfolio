@@ -34,6 +34,7 @@ html{
 body{
     font-size: clamp(14px, calc(0.3125vw + 13px), 16px);
     line-height: 1.65;
+    overflow-x: clip;
 }
 
 /* Initial page-loading skeleton */
@@ -562,6 +563,7 @@ footer.rubber-band-settling{
 }
 .about img{
     width: clamp(17rem, 26vw, 23rem);
+    height: auto;
     border-radius: 50%;
 }
 .profile-img{
@@ -627,6 +629,7 @@ footer.rubber-band-settling{
 .info-box{
     display: flex;
     flex: 1;
+    min-width: 0;
     flex-direction: column;
     text-align: left;
     align-items: flex-start;
@@ -635,6 +638,7 @@ footer.rubber-band-settling{
 }
 .info-box .text{
     width: 100%;
+    min-width: 0;
 }
 .info-box .hero-greeting{
     color: #64748b;
@@ -644,10 +648,11 @@ footer.rubber-band-settling{
     text-transform: uppercase;
 }
 .info-box h1{
-    font-size: clamp(3rem, 6.4vw, 5.25rem);
+    font-size: clamp(3rem, 5.6vw, 5rem);
     line-height: 1.02;
     letter-spacing: -0.065em;
     text-wrap: balance;
+    overflow-wrap: anywhere;
 }
 .info-box .role-title{
     background: linear-gradient(to right,rgb(11, 237, 173),rgb(18, 73, 237));
@@ -1158,11 +1163,12 @@ footer.rubber-band-settling{
         flex-direction: column;
         align-items: stretch;
         gap: 1.1rem;
-        position: relative;
-        top: auto;
+        position: sticky;
+        top: 5.5rem;
         z-index: auto;
-        margin-bottom: 1.5rem;
-        transform: none;
+        flex-shrink: 0;
+        margin-bottom: 0;
+        transform: translateY(var(--stack-offset, 0)) scale(var(--stack-scale, 1));
         transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .featured-projects-grid .project-card img{
@@ -1172,13 +1178,22 @@ footer.rubber-band-settling{
         aspect-ratio: 16 / 10;
     }
     .featured-projects-grid .project-card:nth-child(2){
-        top: auto;
+        top: 6rem;
+        z-index: 2;
     }
     .featured-projects-grid .project-card:nth-child(3){
-        top: auto;
+        top: 6.5rem;
+        z-index: 3;
     }
     .featured-projects-grid .project-card:nth-child(4){
-        top: auto;
+        top: 7rem;
+        z-index: 4;
+    }
+    .featured-projects-grid .project-card:last-child{
+        margin-bottom: 0;
+    }
+    .featured-projects-grid{
+        padding-bottom: calc(100vh - 6rem);
     }
 }
 

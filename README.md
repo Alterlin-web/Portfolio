@@ -73,13 +73,13 @@ Then open `http://localhost:8000`.
 │           └── typewriter.js
 └── images/
     ├── lin.png
-    ├── 1.jpg
-    ├── 2.jpg
-    ├── 3.jpg
-    ├── 4.jpg
-    ├── 5.jpg
-    ├── 6.jpg
-    └── 7.png
+    ├── 1.webp
+    ├── 2.webp
+    ├── 3.webp
+    ├── 4.webp
+    ├── 5.webp
+    ├── 6.webp
+    └── 7.webp
 ```
 
 ## Customization
@@ -94,6 +94,27 @@ Then open `http://localhost:8000`.
 | Profile image or project images | `images/` and the corresponding paths in `index.html` |
 | Resume | Replace `Resume.pdf` or update its link in `index.html` |
 | Copyright starting year | `assets/js/features/copyright-year.js` |
+
+## Caching and asset optimization
+
+The project images are stored as optimized WebP files. The original profile
+image remains in PNG format. Project images are lazy loaded, while both images
+are sized with explicit width and height attributes to reduce layout shift.
+
+The repository includes:
+
+- `_headers` for Netlify
+- `.htaccess` for Apache-based hosts
+
+These files configure long-lived caching for versioned local assets and
+`no-cache` for `index.html`. GitHub Pages does not apply custom `_headers` or
+`.htaccess` rules. When deploying to GitHub Pages, asset caching is controlled
+by GitHub Pages/CDN defaults.
+
+Local CSS, JavaScript, and the resume URL use a `?v=20261231` cache-busting
+query. Update this value whenever one of those assets changes. Local images
+currently use fixed, optimized filenames; update their filenames or references
+if replacing them with different content.
 
 When changing image filenames, update all matching references in `index.html` and `assets/js/features/theme-toggle.js`.
 
