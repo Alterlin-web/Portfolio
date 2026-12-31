@@ -3,7 +3,7 @@
     const contactForm = document.querySelector(".contact form");
     const contactFormStatus = document.querySelector("#contact-form-status");
     const contactSubmitButton = contactForm?.querySelector(
-      'button[type="submit"]'
+      'button[type="submit"]',
     );
     if (!contactForm || !contactFormStatus || !contactSubmitButton) return;
 
@@ -44,7 +44,7 @@
           throw new Error(
             result && typeof result.message === "string"
               ? result.message
-              : `Request failed with status ${response.status}.`
+              : `Request failed with status ${response.status}.`,
           );
         }
 
@@ -58,8 +58,7 @@
         const name = String(formData.get("name") || "");
         const email = String(formData.get("email") || "");
         const subject =
-          String(formData.get("subject") || "").trim() ||
-          "Portfolio inquiry";
+          String(formData.get("subject") || "").trim() || "Portfolio inquiry";
         const message = String(formData.get("message") || "");
         const emailBody = [
           `Name: ${name}`,
@@ -70,16 +69,14 @@
         ].join("\n");
         const emailDraft = document.createElement("a");
         emailDraft.href = `mailto:29linhtet@gmail.com?subject=${encodeURIComponent(
-          subject
+          subject,
         )}&body=${encodeURIComponent(emailBody)}`;
         emailDraft.textContent = "Open your email app to send it";
 
         contactFormStatus.replaceChildren(
-          document.createTextNode(
-            "Automatic delivery is unavailable. "
-          ),
+          document.createTextNode("Automatic delivery is unavailable. "),
           emailDraft,
-          document.createTextNode(".")
+          document.createTextNode("."),
         );
         contactFormStatus.classList.add("error");
       } finally {

@@ -3,7 +3,7 @@
     const pageContent = document.querySelector("main");
     const pageFooter = document.querySelector("footer");
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     if (!pageContent || prefersReducedMotion) return;
 
@@ -59,7 +59,7 @@
         applyPull(pullOffset - event.deltaY * 0.22);
         scheduleRelease();
       },
-      { passive: false }
+      { passive: false },
     );
 
     window.addEventListener(
@@ -74,7 +74,7 @@
         touchStartX = event.touches[0].clientX;
         touchStartY = event.touches[0].clientY;
       },
-      { passive: true }
+      { passive: true },
     );
 
     window.addEventListener(
@@ -93,7 +93,7 @@
         event.preventDefault();
         applyPull(deltaY * 0.45);
       },
-      { passive: false }
+      { passive: false },
     );
 
     const endTouch = () => {

@@ -3,13 +3,20 @@
     const featuredGrid = document.querySelector(".featured-projects-grid");
     if (!featuredGrid) return;
 
-    const wrappers = Array.from(featuredGrid.querySelectorAll(".featured-card-wrapper"));
+    const wrappers = Array.from(
+      featuredGrid.querySelectorAll(".featured-card-wrapper"),
+    );
     const cards = Array.from(featuredGrid.querySelectorAll(".project-card"));
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (cards.length === 0 || wrappers.length !== cards.length || prefersReducedMotion) return;
+    if (
+      cards.length === 0 ||
+      wrappers.length !== cards.length ||
+      prefersReducedMotion
+    )
+      return;
 
     let frameRequested = false;
     let sectionOffsets = [];
@@ -44,7 +51,7 @@
         const scrollRange = Math.max(160, window.innerHeight * 0.28);
         const progress = Math.min(
           1,
-          Math.max(0, (window.scrollY - sectionOffsets[index]) / scrollRange)
+          Math.max(0, (window.scrollY - sectionOffsets[index]) / scrollRange),
         );
         const scale = 1 - progress * 0.04;
         const offset = progress * 6;
@@ -73,7 +80,7 @@
   function initProjectTabs() {
     const projectTabs = Array.from(document.querySelectorAll(".project-tab"));
     const projectPanels = Array.from(
-      document.querySelectorAll(".project-panel")
+      document.querySelectorAll(".project-panel"),
     );
     if (projectTabs.length === 0 || projectPanels.length === 0) return;
 

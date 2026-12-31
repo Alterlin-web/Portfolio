@@ -1,0 +1,209 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root[data-theme="dark"] body {
+  background: #0b1220;
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .page-loader {
+  background: #0b1220;
+}
+:root[data-theme="dark"] .skeleton-shape {
+  background: #1e293b;
+}
+:root[data-theme="dark"] .skeleton-shape::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+}
+:root[data-theme="dark"] .timeline-items::before,
+:root[data-theme="dark"] .timeline-dot {
+  background: linear-gradient(to bottom, #0bedad, #1249ed);
+}
+:root[data-theme="dark"] .timeline-dot {
+  border-color: #0b1220;
+}
+:root[data-theme="dark"] .timeline-date {
+  border-color: #1e40af;
+  background: #172554;
+  color: #bfdbfe;
+}
+:root[data-theme="dark"] .timeline-content,
+:root[data-theme="dark"] .grid-card,
+:root[data-theme="dark"] .tech-card,
+:root[data-theme="dark"] .project-card {
+  border-color: #334155;
+  background: #111b2e;
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .timeline-content {
+  border-color: #475569;
+}
+:root[data-theme="dark"] .timeline-status {
+  background: #14532d;
+  color: #bbf7d0;
+}
+:root[data-theme="dark"] .timeline-item--current .timeline-status {
+  background: #1e3a8a;
+  color: #bfdbfe;
+}
+:root[data-theme="dark"] .timeline-institution {
+  color: #94a3b8;
+}
+:root[data-theme="dark"] .project-tech-stack li {
+  border-color: #475569;
+  background: #263449;
+  color: #cbd5e1;
+}
+:root[data-theme="dark"] .timeline-content h3,
+:root[data-theme="dark"] .timeline-content p {
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .timeline-content:hover,
+:root[data-theme="dark"] .grid-card:hover,
+:root[data-theme="dark"] .tech-card:hover,
+:root[data-theme="dark"] .project-card:hover {
+  border-color: #0bedad;
+  background: #172338;
+}
+:root[data-theme="dark"] .skill-category {
+  color: #94a3b8;
+}
+:root[data-theme="dark"] .skill-level--comfortable {
+  background: #14532d;
+  color: #bbf7d0;
+}
+:root[data-theme="dark"] .skill-level--learning {
+  background: #1e3a8a;
+  color: #bfdbfe;
+}
+:root[data-theme="dark"] .timeline-content:hover h3,
+:root[data-theme="dark"] .timeline-content:hover p {
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .info-box .intro-copy,
+:root[data-theme="dark"] .section-description,
+:root[data-theme="dark"] .project-group-description {
+  color: #cbd5e1;
+}
+:root[data-theme="dark"] .btn {
+  border-color: #64748b;
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .btn a {
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .info-box .btn-group .btn:first-child,
+:root[data-theme="dark"] .project-card .btn-group .btn:first-child {
+  border-color: #7dd3fc;
+  background: #1e3a8a;
+}
+:root[data-theme="dark"] .info-box .btn-group .btn:first-child a,
+:root[data-theme="dark"] .project-card .btn-group .btn:first-child a {
+  color: #eff6ff;
+}
+:root[data-theme="dark"] .info-box .btn-group .btn:first-child:hover,
+:root[data-theme="dark"] .project-card .btn-group .btn:first-child:hover {
+  border-color: #bae6fd;
+  background: #2563eb;
+}
+:root[data-theme="dark"] .btn:hover {
+  border-color: #e2e8f0;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+:root[data-theme="dark"] .btn:hover a {
+  color: #0f172a;
+}
+:root[data-theme="dark"] .project-card .btn-group .btn:hover {
+  border-color: #e2e8f0;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+:root[data-theme="dark"] .project-card .btn-group .btn:hover a {
+  color: #0f172a;
+}
+:root[data-theme="dark"] .learning-path {
+  border-color: #334155;
+  background: #111b2e;
+  color: #cbd5e1;
+}
+:root[data-theme="dark"] .learning-path strong {
+  color: #7dd3fc;
+}
+:root[data-theme="dark"] .project-tabs {
+  border-color: #334155;
+  background: #111b2e;
+}
+:root[data-theme="dark"] .grid-card h3 {
+  color: #94a3b8;
+}
+:root[data-theme="dark"] .project-tab {
+  color: #cbd5e1;
+}
+:root[data-theme="dark"] .project-tab:hover {
+  color: #fff;
+}
+:root[data-theme="dark"] .project-tab[aria-selected="true"] {
+  background: #263449;
+  color: #fff;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.25);
+}
+:root[data-theme="dark"] .project-coming-soon {
+  border-color: #475569;
+  background: #111b2e;
+}
+:root[data-theme="dark"] .contact form {
+  border-color: #334155;
+  background: rgba(17, 27, 46, 0.94);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.25);
+}
+:root[data-theme="dark"] .contact form label {
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .contact form label span {
+  color: #cbd5e1;
+}
+:root[data-theme="dark"] .contact-direct-email a {
+  color: #7dd3fc;
+}
+:root[data-theme="dark"] .contact form .input-box input,
+:root[data-theme="dark"] .contact form textarea {
+  border-color: #475569;
+  background: #0b1220;
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .contact form input::placeholder,
+:root[data-theme="dark"] .contact form textarea::placeholder {
+  color: #94a3b8;
+}
+:root[data-theme="dark"] .contact form .form-status.success {
+  color: #86efac;
+}
+:root[data-theme="dark"] .contact form .form-status.error {
+  color: #fca5a5;
+}
+:root[data-theme="dark"] footer ul li a {
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .footer-name {
+  color: #f8fafc;
+}
+:root[data-theme="dark"] .footer-brand p {
+  color: #94a3b8;
+}
+:root[data-theme="dark"] .back-to-top {
+  color: #7dd3fc;
+}
+:root[data-theme="dark"] .theme-toggle {
+  border-color: #475569;
+  background: #172338;
+  color: #f8fafc;
+}
+:root[data-theme="dark"] .theme-toggle:hover {
+  border-color: #64748b;
+  background: #263449;
+}

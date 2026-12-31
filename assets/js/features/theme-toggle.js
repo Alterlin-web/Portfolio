@@ -21,7 +21,7 @@
         try {
           window.localStorage.setItem(
             "portfolio-theme",
-            isDark ? "dark" : "light"
+            isDark ? "dark" : "light",
           );
         } catch (error) {
           console.error("Unable to save the theme preference:", error);

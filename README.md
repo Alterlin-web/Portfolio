@@ -24,6 +24,15 @@ A responsive personal portfolio built with HTML, CSS, and vanilla JavaScript. It
 - Font Awesome
 - Web3Forms
 
+The CSS is organized into focused files and loaded in a deliberate order from
+`assets/css/style.css`:
+
+- `base.css` - reset, variables, typography, page loader, and shared base styles
+- `layout.css` - navigation and shared layout components
+- `sections.css` - portfolio sections and project components
+- `responsive.css` - responsive layout rules
+- `theme.css` - dark-theme overrides
+
 This is a static project with no build step, package installation, or framework required.
 
 ## Run locally
@@ -56,9 +65,15 @@ Then open `http://localhost:8000`.
 ├── index.html
 ├── README.md
 ├── Resume.pdf
+├── _headers
 ├── assets/
 │   ├── css/
-│   │   └── style.css
+│   │   ├── style.css
+│   │   ├── base.css
+│   │   ├── layout.css
+│   │   ├── sections.css
+│   │   ├── responsive.css
+│   │   └── theme.css
 │   └── js/
 │       ├── theme.js
 │       └── features/
@@ -84,16 +99,21 @@ Then open `http://localhost:8000`.
 
 ## Customization
 
-| What to change | File or location |
-| --- | --- |
-| Page text, links, profile details, and projects | `index.html` |
-| Contact form recipient or service | Web3Forms configuration in `index.html` and fallback email in `assets/js/features/contact-form.js` |
-| Colors, spacing, typography, breakpoints, and animations | `assets/css/style.css` |
-| Theme initialization | `assets/js/theme.js` |
-| Individual interactive behavior | Matching file in `assets/js/features/` |
-| Profile image or project images | `images/` and the corresponding paths in `index.html` |
-| Resume | Replace `Resume.pdf` or update its link in `index.html` |
-| Copyright starting year | `assets/js/features/copyright-year.js` |
+| What to change                                  | File or location                                                                                   |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Page text, links, profile details, and projects | `index.html`                                                                                       |
+| Contact form recipient or service               | Web3Forms configuration in `index.html` and fallback email in `assets/js/features/contact-form.js` |
+| Global reset and loading styles                 | `assets/css/base.css`                                                                              |
+| Navigation and shared layout                    | `assets/css/layout.css`                                                                            |
+| Portfolio sections and components               | `assets/css/sections.css`                                                                          |
+| Responsive breakpoints                          | `assets/css/responsive.css`                                                                        |
+| Dark theme overrides                            | `assets/css/theme.css`                                                                             |
+| CSS load order and imports                      | `assets/css/style.css`                                                                             |
+| Theme initialization                            | `assets/js/theme.js`                                                                               |
+| Individual interactive behavior                 | Matching file in `assets/js/features/`                                                             |
+| Profile image or project images                 | `images/` and the corresponding paths in `index.html`                                              |
+| Resume                                          | Replace `Resume.pdf` or update its link in `index.html`                                            |
+| Copyright starting year                         | `assets/js/features/copyright-year.js`                                                             |
 
 ## Caching and asset optimization
 
@@ -111,8 +131,9 @@ These files configure long-lived caching for versioned local assets and
 `.htaccess` rules. When deploying to GitHub Pages, asset caching is controlled
 by GitHub Pages/CDN defaults.
 
-Local CSS, JavaScript, and the resume URL use a `?v=20261231` cache-busting
-query. Update this value whenever one of those assets changes. Local images
+Local JavaScript and the resume URL use a `?v=20261231` cache-busting query.
+The main stylesheet also imports each split stylesheet with the same query.
+Update these versions whenever the corresponding assets change. Local images
 currently use fixed, optimized filenames; update their filenames or references
 if replacing them with different content.
 
@@ -159,7 +180,7 @@ To use a different recipient or Web3Forms account:
    and `assets/js/features/contact-form.js`.
 4. Restrict the key to the portfolio domains in the Web3Forms dashboard.
 5. Deploy the site and test the form using an allowed domain.
-5. Enable available spam protection and test both successful and failed submissions.
+6. Enable available spam protection and test both successful and failed submissions.
 
 The form requires an internet connection. Web3Forms access keys are frontend configuration and may be visible in the page source, so domain restrictions and spam controls should be used.
 
@@ -180,6 +201,8 @@ No build command is required. Google Fonts and Font Awesome are loaded from CDNs
 ## Maintenance notes
 
 - Keep `index.html` and `assets/js/theme.js` synchronized when changing theme-related image or data attributes.
+- Keep the CSS load order in `assets/css/style.css` unchanged unless responsive or theme behavior must intentionally be overridden.
+- When changing a CSS file, update the matching `?v=` query in `style.css` and test light/dark themes and responsive layouts.
 - Test mobile navigation and project tabs after editing their markup.
 - Test the contact form after changing its endpoint or field names.
 - Check the layout at common desktop, tablet, and mobile widths.

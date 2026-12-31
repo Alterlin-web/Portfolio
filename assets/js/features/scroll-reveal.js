@@ -1,10 +1,10 @@
 (() => {
   function initScrollReveal() {
     const revealTargets = document.querySelectorAll(
-      ".section-title, .timeline-item, .grid-card, .tech-card, .project-card, .contact form"
+      ".section-title, .timeline-item, .grid-card, .tech-card, .project-card, .contact form",
     );
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if ("IntersectionObserver" in window && !prefersReducedMotion) {
@@ -20,7 +20,7 @@
             }
           });
         },
-        { threshold: 0.15 }
+        { threshold: 0.15 },
       );
 
       revealTargets.forEach((target) => revealObserver.observe(target));
