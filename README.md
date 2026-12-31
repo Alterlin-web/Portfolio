@@ -132,7 +132,8 @@ These files configure long-lived caching for versioned local assets and
 by GitHub Pages/CDN defaults.
 
 Local JavaScript and the resume URL use a `?v=20261231` cache-busting query.
-The main stylesheet also imports each split stylesheet with the same query.
+The main stylesheet imports each split stylesheet with a `?v=20261231-3`
+query after the latest stylesheet update.
 Update these versions whenever the corresponding assets change. Local images
 currently use fixed, optimized filenames; update their filenames or references
 if replacing them with different content.
