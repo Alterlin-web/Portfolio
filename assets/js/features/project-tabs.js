@@ -14,6 +14,18 @@
     let sectionOffsets = [];
 
     const measureCards = () => {
+      const isMobile = window.matchMedia("(max-width: 600px)").matches;
+      const lastCard = cards[cards.length - 1];
+
+      if (isMobile && lastCard) {
+        featuredGrid.style.setProperty(
+          "--featured-stack-spacer",
+          `${lastCard.offsetHeight}px`
+        );
+      } else {
+        featuredGrid.style.removeProperty("--featured-stack-spacer");
+      }
+
       sectionOffsets = cards.map((card) => {
         const stickyTop = Number.parseFloat(getComputedStyle(card).top) || 0;
         return card.offsetTop - stickyTop - window.innerHeight * 0.18;
@@ -32,15 +44,19 @@
           return;
         }
 
+        if (window.matchMedia("(max-width: 600px)").matches) {
+          card.style.setProperty("--stack-scale", "1");
+          card.style.setProperty("--stack-offset", "0px");
+          return;
+        }
+
         const scrollRange = Math.max(160, window.innerHeight * 0.28);
         const progress = Math.min(
           1,
           Math.max(0, (window.scrollY - sectionOffsets[index]) / scrollRange)
         );
-        const scale = window.matchMedia("(max-width: 600px)").matches
-          ? 1 - progress * 0.015
-          : 1 - progress * 0.04;
-        const offset = progress * (window.matchMedia("(max-width: 600px)").matches ? 3 : 6);
+        const scale = 1 - progress * 0.04;
+        const offset = progress * 6;
 
         card.style.setProperty("--stack-scale", scale.toFixed(3));
         card.style.setProperty("--stack-offset", `${offset.toFixed(2)}px`);
