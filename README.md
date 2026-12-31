@@ -72,8 +72,7 @@ Then open `http://localhost:8000`.
 │           ├── theme-toggle.js
 │           └── typewriter.js
 └── images/
-    ├── me.png
-    ├── blackme.png
+    ├── lin.png
     ├── 1.jpg
     ├── 2.jpg
     ├── 3.jpg

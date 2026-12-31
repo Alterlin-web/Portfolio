@@ -1,4 +1,68 @@
 (() => {
+  function initFeaturedCardStacking() {
+    const featuredGrid = document.querySelector(".featured-projects-grid");
+    if (!featuredGrid) return;
+
+    const cards = Array.from(featuredGrid.querySelectorAll(".project-card"));
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (cards.length === 0 || prefersReducedMotion) return;
+
+    let frameRequested = false;
+    let sectionOffsets = [];
+
+    const measureCards = () => {
+      sectionOffsets = cards.map((card) => {
+        const stickyTop = Number.parseFloat(getComputedStyle(card).top) || 0;
+        return card.offsetTop - stickyTop - window.innerHeight * 0.18;
+      });
+    };
+
+    const updateStack = () => {
+      frameRequested = false;
+
+      if (featuredGrid.closest(".project-panel")?.hidden) return;
+
+      cards.forEach((card, index) => {
+        if (index === cards.length - 1) {
+          card.style.setProperty("--stack-scale", "1");
+          card.style.setProperty("--stack-offset", "0px");
+          return;
+        }
+
+        const scrollRange = Math.max(160, window.innerHeight * 0.28);
+        const progress = Math.min(
+          1,
+          Math.max(0, (window.scrollY - sectionOffsets[index]) / scrollRange)
+        );
+        const scale = window.matchMedia("(max-width: 600px)").matches
+          ? 1 - progress * 0.015
+          : 1 - progress * 0.04;
+        const offset = progress * (window.matchMedia("(max-width: 600px)").matches ? 3 : 6);
+
+        card.style.setProperty("--stack-scale", scale.toFixed(3));
+        card.style.setProperty("--stack-offset", `${offset.toFixed(2)}px`);
+      });
+    };
+
+    const requestStackUpdate = () => {
+      if (frameRequested) return;
+      frameRequested = true;
+      window.requestAnimationFrame(updateStack);
+    };
+
+    measureCards();
+    updateStack();
+
+    window.addEventListener("scroll", requestStackUpdate, { passive: true });
+    window.addEventListener("resize", () => {
+      measureCards();
+      requestStackUpdate();
+    });
+  }
+
   function initProjectTabs() {
     const projectTabs = Array.from(document.querySelectorAll(".project-tab"));
     const projectPanels = Array.from(
@@ -45,4 +109,5 @@
   }
 
   initProjectTabs();
+  initFeaturedCardStacking();
 })();
