@@ -3,12 +3,13 @@
     const featuredGrid = document.querySelector(".featured-projects-grid");
     if (!featuredGrid) return;
 
+    const wrappers = Array.from(featuredGrid.querySelectorAll(".featured-card-wrapper"));
     const cards = Array.from(featuredGrid.querySelectorAll(".project-card"));
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (cards.length === 0 || prefersReducedMotion) return;
+    if (cards.length === 0 || wrappers.length !== cards.length || prefersReducedMotion) return;
 
     let frameRequested = false;
     let sectionOffsets = [];
@@ -16,9 +17,9 @@
     const measureCards = () => {
       const lastCard = cards[cards.length - 1];
 
-      sectionOffsets = cards.map((card) => {
-        const stickyTop = Number.parseFloat(getComputedStyle(card).top) || 0;
-        return card.offsetTop - stickyTop - window.innerHeight * 0.18;
+      sectionOffsets = wrappers.map((wrapper) => {
+        const stickyTop = Number.parseFloat(getComputedStyle(wrapper).top) || 0;
+        return wrapper.offsetTop - stickyTop - window.innerHeight * 0.18;
       });
     };
 
